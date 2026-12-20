@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift Genie — Find the Perfect Gift</title>
+  <meta name="description" content="Gift Genie is an AI-powered gift recommendation service designed to help everyone find thoughtful, meaningful gifts for every occasion.">
+  <meta name="theme-color" content="#5B1424">
+
+  <!-- Refined Editorial & UI Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Favicon (Minimal Gold Sparkle Emblem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B1424'/%3E%3Cpath d='M16 5.5C16.9 11.4 20.6 15.1 26.5 16C20.6 16.9 16.9 20.6 16 26.5C15.1 20.6 11.4 16.9 5.5 16C11.4 15.1 15.1 11.4 16 5.5Z' fill='%23D8BD80'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Site Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Gift Genie home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="38" height="38" rx="11" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.25"/>
+            <path d="M20 7.5C21.2 14.3 25.7 18.8 32.5 20C25.7 21.2 21.2 25.7 20 32.5C18.8 25.7 14.3 21.2 7.5 20C14.3 18.8 18.8 14.3 20 7.5Z" fill="var(--brand-sparkle, #B89146)"/>
+            <circle cx="28.5" cy="11.5" r="1.4" fill="currentColor" fill-opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-name">Gift Genie</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#occasions" class="nav-link">Occasions</a></li>
+          <li><a href="#promise" class="nav-link">Our Promise</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-finder>
+          Find a Gift
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+          <li><a href="#occasions" class="mobile-nav-link">Occasions</a></li>
+          <li><a href="#promise" class="mobile-nav-link">Our Promise</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-full" data-open-finder>
+          Find My Perfect Gift
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow reveal">
+            <svg class="eyebrow-star" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1C8.6 5 11 7.4 15 8C11 8.6 8.6 11 8 15C7.4 11 5 8.6 1 8C5 7.4 7.4 5 8 1Z" fill="currentColor"/>
+            </svg>
+            <span>AI-Powered Gifting for Everyone</span>
+          </div>
+
+          <h1 class="hero-title reveal reveal-delay-1">
+            Find the perfect gift.<br>
+            Make <em>every moment</em> special.
+          </h1>
+
+          <p class="hero-description reveal reveal-delay-2">
+            Gift Genie transforms a few thoughtful details—who you are celebrating,
+            what lights them up, and the occasion ahead—into curated AI gift
+            recommendations tailored with care. Less guesswork, more unforgettable
+            unboxings.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-3">
+            <button type="button" class="btn btn-primary btn-lg" data-open-finder>
+              Find My Perfect Gift
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#how-it-works" class="btn-text">
+              See how it works
+              <span class="btn-text-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <ul class="hero-highlights reveal reveal-delay-4" aria-label="Service highlights">
+            <li>
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Tailored to any personality
+            </li>
+            <li>
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Built for every budget
+            </li>
+            <li>
+              <span class="highlight-dot" aria-hidden="true"></span>
+              Every occasion covered
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="visual-stage">
+            <div class="arch-outline" aria-hidden="true"></div>
+            <figure class="arch-frame">
+              <img
+                src="assets/hero-gift.jpg"
+                alt="A luxury deep burgundy gift box tied with a sculpted champagne gold satin ribbon, paired with an ivory gift box, wax-sealed note card, delicate botanicals, and soft golden sparkles"
+                width="900"
+                height="1200"
+                loading="eager"
+                decoding="async"
+              >
+            </figure>
+
+            <!-- Subtle floating decorative sparkles -->
+            <span class="sparkle sparkle-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C12.9 7.8 16.2 11.1 22 12C16.2 12.9 12.9 16.2 12 22C11.1 16.2 7.8 12.9 2 12C7.8 11.1 11.1 7.8 12 2Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="sparkle sparkle-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C12.9 7.8 16.2 11.1 22 12C16.2 12.9 12.9 16.2 12 22C11.1 16.2 7.8 12.9 2 12C7.8 11.1 11.1 7.8 12 2Z" fill="currentColor"/>
+              </svg>
+            </span>
+
+            <div class="visual-seal" aria-hidden="true">
+              <span class="seal-dot"></span>
+              <span class="seal-text">Thoughtfully curated · Early preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-center">
+            <svg class="eyebrow-star" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1C8.6 5 11 7.4 15 8C11 8.6 8.6 11 8 15C7.4 11 5 8.6 1 8C5 7.4 7.4 5 8 1Z" fill="currentColor"/>
+            </svg>
+            <span>How It Works</span>
+          </div>
+          <h2 class="section-title">Three simple steps to a <em>memorable</em> gift</h2>
+          <p class="section-subtitle">
+            Designed to turn the question &ldquo;what should I get them?&rdquo; into a calm, inspiring experience.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal reveal-delay-1">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 12.2C14.3196 12.2 16.2 10.3196 16.2 8C16.2 5.6804 14.3196 3.8 12 3.8C9.6804 3.8 7.8 5.6804 7.8 8C7.8 10.3196 9.6804 12.2 12 12.2Z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M4.5 20.2C4.5 16.7 7.85786 14.2 12 14.2C16.1421 14.2 19.5 16.7 19.5 20.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Share who you&rsquo;re celebrating</h3>
+            <p class="step-copy">
+              Tell Gift Genie about the recipient, your relationship, the occasion, and the budget range you have in mind.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-2">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.5L13.7 8.8L19 10.5L13.7 12.2L12 17.5L10.3 12.2L5 10.5L10.3 8.8L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M18.5 16.5L19.1 18.4L21 19L19.1 19.6L18.5 21.5L17.9 19.6L16 19L17.9 18.4L18.5 16.5Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Capture their taste &amp; story</h3>
+            <p class="step-copy">
+              Add a note about their hobbies, aesthetic, or favorite memories so every suggestion reflects who they truly are.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-3">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.8" y="9.8" width="16.4" height="10.4" rx="1.6" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M2.8 9.8H21.2V7.2C21.2 6.53726 20.6627 6 20 6H4C3.33726 6 2.8 6.53726 2.8 7.2V9.8Z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 6V20.2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 6C10.5 3.6 7.5 3.2 7.5 5.2C7.5 6 9.5 6 12 6ZM12 6C13.5 3.6 16.5 3.2 16.5 5.2C16.5 6 14.5 6 12 6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Discover curated ideas</h3>
+            <p class="step-copy">
+              Our upcoming AI engine will pair your brief with thoughtful, personalized gift recommendations ready to delight.
+            </p>
+          </article>
+        </div>
+
+        <p class="steps-note reveal">
+          <span class="note-indicator" aria-hidden="true"></span>
+          AI recommendation engine is currently in development — preview your gift brief today.
+        </p>
+      </div>
+    </section>
+
+    <!-- Occasions Section -->
+    <section class="section occasions" id="occasions">
+      <div class="container">
+        <div class="occasions-layout">
+          <div class="occasions-intro reveal">
+            <div class="eyebrow">
+              <svg class="eyebrow-star" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1C8.6 5 11 7.4 15 8C11 8.6 8.6 11 8 15C7.4 11 5 8.6 1 8C5 7.4 7.4 5 8 1Z" fill="currentColor"/>
+              </svg>
+              <span>For Every Chapter</span>
+            </div>
+            <h2 class="section-title">Meaningful gifts for <em>every occasion</em></h2>
+            <p class="section-subtitle align-left">
+              Select a moment below to preview how Gift Genie structures your gift brief.
+            </p>
+          </div>
+
+          <div class="occasions-grid reveal reveal-delay-1" role="group" aria-label="Choose an occasion">
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Birthday">
+              <span class="occasion-label">01</span>
+              <span class="occasion-title">Birthdays</span>
+              <span class="occasion-desc">Celebrate another trip around the sun with something personal.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Anniversary">
+              <span class="occasion-label">02</span>
+              <span class="occasion-title">Anniversaries</span>
+              <span class="occasion-desc">Honor milestones with gestures that carry lasting warmth.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Wedding">
+              <span class="occasion-label">03</span>
+              <span class="occasion-title">Weddings</span>
+              <span class="occasion-desc">Welcome new beginnings with elevated, timeless keepsakes.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Housewarming">
+              <span class="occasion-label">04</span>
+              <span class="occasion-title">Housewarmings</span>
+              <span class="occasion-desc">Bring comfort and character to a freshly opened door.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Milestone">
+              <span class="occasion-label">05</span>
+              <span class="occasion-title">Milestones</span>
+              <span class="occasion-desc">Mark graduations, promotions, and proud achievements.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="occasion-card" data-open-finder data-occasion="Just Because">
+              <span class="occasion-label">06</span>
+              <span class="occasion-title">Just Because</span>
+              <span class="occasion-desc">Turn an ordinary Tuesday into a memory they will keep.</span>
+              <span class="occasion-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Promise Band -->
+    <section class="promise" id="promise">
+      <div class="promise-glow" aria-hidden="true"></div>
+      <div class="container promise-inner reveal">
+        <span class="promise-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M14 2C15.2 9.2 18.8 12.8 26 14C18.8 15.2 15.2 18.8 14 26C12.8 18.8 9.2 15.2 2 14C9.2 12.8 12.8 9.2 14 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <p class="promise-eyebrow">Our Promise</p>
+        <h2 class="promise-title">
+          Thoughtful gifting shouldn&rsquo;t feel like guesswork.
+        </h2>
+        <p class="promise-copy">
+          Whether you&rsquo;re shopping for someone who seems to have everything or celebrating a last-minute milestone, Gift Genie is being crafted to put clarity, taste, and heart at the center of every gift you give.
+        </p>
+        <button type="button" class="btn btn-gold btn-lg" data-open-finder>
+          Find My Perfect Gift
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand brand-light" aria-label="Gift Genie home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="38" height="38" rx="11" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25"/>
+                <path d="M20 7.5C21.2 14.3 25.7 18.8 32.5 20C25.7 21.2 21.2 25.7 20 32.5C18.8 25.7 14.3 21.2 7.5 20C14.3 18.8 18.8 14.3 20 7.5Z" fill="#D8BD80"/>
+                <circle cx="28.5" cy="11.5" r="1.4" fill="currentColor" fill-opacity="0.7"/>
+              </svg>
+            </span>
+            <span class="brand-name">Gift Genie</span>
+          </a>
+          <p class="footer-tagline">
+            An AI-powered gifting companion designed to help everyone give thoughtfully and make every moment special.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-list">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#occasions">Occasions</a></li>
+            <li><a href="#promise">Our Promise</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 class="footer-heading">Experience</h3>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-link-btn" data-open-finder>Find My Perfect Gift</button></li>
+            <li><a href="#top">Back to Top</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Gift Genie. All rights reserved.</p>
+        <p class="footer-status">Frontend preview &middot; AI engine coming soon</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Gift Brief Preview Modal (No fake AI recommendations) -->
+  <div class="modal-backdrop" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close gift brief preview">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Form State -->
+      <div id="briefFormView">
+        <div class="modal-header">
+          <p class="modal-eyebrow">Gift Brief Preview</p>
+          <h2 class="modal-title" id="modalTitle">Tell us about the <em>moment</em></h2>
+          <p class="modal-subtitle">
+            Draft your gift brief below. Our AI recommendation engine will connect to this flow in the next release.
+          </p>
+        </div>
+
+        <form id="briefForm" class="brief-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="recipient">Who is the gift for?</label>
+              <select id="recipient" name="recipient" required>
+                <option value="">Select recipient</option>
+                <option value="Partner">Partner</option>
+                <option value="Friend">Close Friend</option>
+                <option value="Parent">Parent</option>
+                <option value="Sibling">Sibling</option>
+                <option value="Child">Child</option>
+                <option value="Colleague">Colleague</option>
+                <option value="Someone Special">Someone Special</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion" required>
+                <option value="">Select occasion</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Housewarming">Housewarming</option>
+                <option value="Milestone">Milestone</option>
+                <option value="Just Because">Just Because</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">Approximate budget</span>
+            <div class="budget-options" role="radiogroup" aria-label="Approximate budget">
+              <label class="chip-option">
+                <input type="radio" name="budget" value="Under $35">
+                <span>Under $35</span>
+              </label>
+              <label class="chip-option">
+                <input type="radio" name="budget" value="$35 – $75" checked>
+                <span>$35 – $75</span>
+              </label>
+              <label class="chip-option">
+                <input type="radio" name="budget" value="$75 – $150">
+                <span>$75 – $150</span>
+              </label>
+              <label class="chip-option">
+                <input type="radio" name="budget" value="$150+">
+                <span>$150+</span>
+              </label>
+              <label class="chip-option">
+                <input type="radio" name="budget" value="Flexible">
+                <span>Flexible</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="interests">Interests, style &amp; thoughtful details</label>
+            <textarea
+              id="interests"
+              name="interests"
+              rows="3"
+              placeholder="e.g., loves pour-over coffee, cozy linen textures, quiet Sunday mornings, and minimalist ceramics..."
+              required
+            ></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full">
+              Preview My Gift Brief
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Brief Summary Confirmation State -->
+      <div id="briefSummaryView" hidden>
+        <div class="summary-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C13 8.1 15.9 11 21.5 12C15.9 13 13 15.9 12 21.5C11 15.9 8.1 13 2.5 12C8.1 11 11 8.1 12 2.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="modal-title summary-title" id="summaryTitle" tabindex="-1">Your brief is <em>ready</em></h2>
+        <p class="modal-subtitle">
+          Review your gift brief below. Our AI engine isn&rsquo;t connected yet, so the next screen displays static sample recommendations for preview purposes.
+        </p>
+
+        <dl class="brief-summary-list" id="summaryDetails">
+          <div>
+            <dt>Recipient</dt>
+            <dd id="summaryRecipient"></dd>
+          </div>
+          <div>
+            <dt>Occasion</dt>
+            <dd id="summaryOccasion"></dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd id="summaryBudget"></dd>
+          </div>
+          <div class="summary-full">
+            <dt>Details &amp; Interests</dt>
+            <dd id="summaryInterests"></dd>
+          </div>
+        </dl>
+
+        <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary btn-full" id="viewResultsBtn">
+            View Sample Recommendations
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-outline" id="copyBriefBtn">Copy Brief</button>
+          <button type="button" class="btn btn-outline" id="editBriefBtn">Edit Brief</button>
+        </div>
+      </div>
+
+      <!-- Static Sample Recommendations Screen (Demo data only, not AI-generated) -->
+      <div id="sampleResultsView" hidden>
+        <div class="results-header">
+          <span class="demo-badge">
+            <svg class="demo-badge-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1C8.6 5 11 7.4 15 8C11 8.6 8.6 11 8 15C7.4 11 5 8.6 1 8C5 7.4 7.4 5 8 1Z" fill="currentColor"/>
+            </svg>
+            Sample Preview &middot; Demo Data
+          </span>
+          <h2 class="modal-title results-title" id="resultsTitle" tabindex="-1">Curated sample <em>gift ideas</em></h2>
+          <p class="modal-subtitle results-subtitle">
+            These three items are static sample recommendations to preview the results layout &mdash; they are not generated by AI.
+          </p>
+          <p class="results-brief-meta" id="resultsBriefMeta"></p>
+        </div>
+
+        <div class="results-grid" id="resultsGrid" aria-label="Sample gift recommendations"></div>
+
+        <p class="results-disclaimer">
+          Estimated prices are shown in INR (&#8377;) for demonstration only. Live AI-powered recommendations will be connected in a future step.
+        </p>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-primary" id="backToBriefBtn">
+            <svg class="btn-icon btn-icon-back" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.5 10H4.5M4.5 10L9 5.5M4.5 10L9 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to Gift Brief
+          </button>
+          <button type="button" class="btn btn-outline" id="editFromResultsBtn">Edit Brief</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
